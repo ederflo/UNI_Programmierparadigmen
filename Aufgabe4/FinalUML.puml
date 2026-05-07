@@ -1,0 +1,227 @@
+@startuml
+
+interface Observation {
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + remove() : void
+    + valid() : boolean
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+}
+
+interface Pollinator extends Observation {
+}
+
+interface Wasp extends Observation {
+}
+
+interface Bee extends Wasp, Pollinator {
+    + sameBee() : Iterator<Bee>
+    + sameBee(reverse: boolean) : Iterator<Bee>
+    + sameBee(from: Date, to: Date) : Iterator<Bee>
+    + getMarker() : Integer
+    + getBefore() : Bee
+}
+
+interface WildBee extends Bee {
+    + wild(bred : boolean) : Interator<WildBee>
+    + isBred() : boolean
+}
+
+interface SolitaryBee extends WildBee {
+    + solitary() : Iterator<SolitaryBee>
+    + livesSolitary() : boolean
+}
+
+interface CommunalBee extends SolitaryBee {
+    + communal() : Iterator<CommunalBee>
+    + livesCommunal() : boolean
+}
+
+interface SocialBee extends Bee {
+    + social() : Iterator<SocialBee>
+    + livesSocial() : boolean
+}
+
+class FlowerFly implements Pollinator {
+    - date : LocalDate
+    - time : LocalTime
+    - description : String
+    - removed : boolean
+
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + valid() : boolean
+    + remove() : void
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+}
+
+class Bumblebee implements SocialBee, WildBee {
+    - date : LocalDate
+    - time : LocalTime
+    - description : String
+    - removed : boolean
+    - before : Observation
+    - marker : Integer
+    - isBred : boolean
+    - livesSocial : boolean | default: true
+
+    + Bumblebee(LocalDate date, LocalTime time, String description, boolean isBred)
+    + Bumblebee(LocalDate date, LocalTime time, String description, boolean isBred, Observation before)
+    + Bumblebee(LocalDate date, LocalTime time, String description, boolean isBred, Integer marker)
+    + Bumblebee(LocalDate date, LocalTime time, String description, boolean isBred, Observation before, Integer marker)
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + getMarker() : Integer
+    + getBefore() : Bee
+    + valid() : boolean
+    + remove() : void
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+    + isBred() : boolean
+    + livesSocial() : boolean
+    + sameBee() : Iterator<Bee>
+    + sameBee(reverse: boolean) : Iterator<Bee>
+    + sameBee(from: Date, to: Date) : Iterator<Bee>
+    + social() : Iterator<SocialBee>
+    + wild(isBred : boolean) : Iterator<WildBee>
+}
+
+class Honeybee implements SocialBee {
+    - date : LocalDate
+    - time : LocalTime
+    - description : String
+    - removed : boolean
+    - before : Observation
+    - marker : Integer
+    - livesSocial : boolean | default: true
+
+    + Honeybee(LocalDate date, LocalTime time, String description)
+    + Honeybee(LocalDate date, LocalTime time, String description, Observation before)
+    + Honeybee(LocalDate date, LocalTime time, String description, Integer marker)
+    + Honeybee(LocalDate date, LocalTime time, String description, Observation before, Integer marker)
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + getMarker() : Integer
+    + getBefore() : Bee
+    + valid() : boolean
+    + remove() : void
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+    + livesSocial() : boolean
+    + sameBee() : Iterator<Bee>
+    + sameBee(reverse: boolean) : Iterator<Bee>
+    + sameBee(from: Date, to: Date) : Iterator<Bee>
+    + social() : Iterator<SocialBee>
+}
+
+class LasioglossumCalceatum implements SocialBee, SolitaryBee {
+    - date : LocalDate
+    - time : LocalTime
+    - description : String
+    - removed : boolean
+    - before : Observation
+    - marker : Integer
+    - isBred : boolean
+    - livesSocial : boolean
+
+    + LasioglossumCalceatum(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesSocial)
+    + LasioglossumCalceatum(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesSocial, Observation before)
+    + LasioglossumCalceatum(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesSocial, Integer marker)
+    + LasioglossumCalceatum(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesSocial, Observation before, Integer marker)
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + getMarker() : Integer
+    + getBefore() : Bee
+    + valid() : boolean
+    + remove() : void
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+    + isBred() : boolean
+    + livesSocial() : boolean
+    + livesSolitary() : boolean
+    + sameBee() : Iterator<Bee>
+    + sameBee(reverse: boolean) : Iterator<Bee>
+    + sameBee(from: Date, to: Date) : Iterator<Bee>
+    + social() : Iterator<SocialBee>
+    + solitary() : Iterator<SolitaryBee>
+    + wild(isBred : boolean) : Iterator<WildBee>
+}
+
+class OsmiaCornuta implements SolitaryBee {
+    - date : LocalDate
+    - time : LocalTime
+    - description : String
+    - removed : boolean
+    - before : Observation
+    - marker : Integer
+    - isBred : boolean
+    - livesSolitary : boolean | default: true
+
+    + OsmiaCornuta(LocalDate date, LocalTime time, String description, boolean isBred)
+    + OsmiaCornuta(LocalDate date, LocalTime time, String description, boolean isBred, Observation before)
+    + OsmiaCornuta(LocalDate date, LocalTime time, String description, boolean isBred, Integer marker)
+    + OsmiaCornuta(LocalDate date, LocalTime time, String description, boolean isBred, Observation before, Integer marker)
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + getMarker() : Integer
+    + getBefore() : Bee
+    + valid() : boolean
+    + remove() : void
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+    + isBred() : boolean
+    + livesSolitary() : boolean
+    + sameBee() : Iterator<Bee>
+    + sameBee(reverse: boolean) : Iterator<Bee>
+    + sameBee(from: Date, to: Date) : Iterator<Bee>
+    + solitary() : Iterator<SolitaryBee>
+    + wild(isBred : boolean) : Iterator<WildBee>
+}
+
+class AndrenaBucephala implements CommunalBee {
+    - date : LocalDate
+    - time : LocalTime
+    - description : String
+    - removed : boolean
+    - before : Observation
+    - marker : Integer
+    - isBred : boolean
+    - livesCommunal : boolean
+
+    + AndrenaBucephala(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesCommunal)
+    + AndrenaBucephala(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesCommunal, Observation before)
+    + AndrenaBucephala(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesCommunal, Integer marker)
+    + AndrenaBucephala(LocalDate date, LocalTime time, String description, boolean isBred, boolean livesCommunal, Observation before, Integer marker)
+    + getDate() : LocalDate
+    + getTime() : LocalTime
+    + getDescription() : String
+    + getMarker() : Integer
+    + getBefore() : Bee
+    + valid() : boolean
+    + remove() : void
+    + earlier() : Iterator<Observation>
+    + later() : Iterator<Observation>
+    + isBred() : boolean
+    + livesSolitary() : boolean
+    + livesCommunal() : boolean
+    + sameBee() : Iterator<Bee>
+    + sameBee(reverse: boolean) : Iterator<Bee>
+    + sameBee(from: Date, to: Date) : Iterator<Bee>
+    + communal() : Iterator<CommunalBee>
+    + solitary() : Iterator<SolitaryBee>
+    + wild(isBred : boolean) : Iterator<WildBee>
+}
+
+class ObservationHelper {
+
+}
+
+@enduml

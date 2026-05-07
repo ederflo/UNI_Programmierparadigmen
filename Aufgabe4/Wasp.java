@@ -1,0 +1,2 @@
+interface Wasp extends Observation {
+}

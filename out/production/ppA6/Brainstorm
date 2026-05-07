@@ -1,0 +1,5 @@
+Prozesse in Java (eigene JVM)
+Interprozesskommunikation mit Pipelines
+Threads ohne verwendung von Java-8-Streams, Executor, Phaser, Future
+Synchronisation von Threads
+Logging ohne Seiteneffekte bei funktionaler Programmierung
